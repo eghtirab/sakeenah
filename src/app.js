@@ -285,10 +285,11 @@ function vHome(){const v=el('div','view');
  const uc=sakCard(()=>go(()=>vDetail(dua.id)));
  uc.appendChild(el('div','dailydua',esc(dua.x)));
  uc.appendChild(el('div','dailyref',esc((dua.t?dua.t+' • ':'')+(dua.r||''))));v.appendChild(uc);
- if(dua.tf){v.appendChild(sectionTitle('تأمّل اليوم'));
-  const tc=sakCard(()=>go(()=>vDetail(dua.id)));
-  tc.appendChild(el('div','tafsirtext',esc(dua.tf)));
-  tc.appendChild(el('div','tafsirref','التفسير الميسر • '+esc(dua.r||'')));v.appendChild(tc)}
+ const duaT=duaItems[(doy+7)%duaItems.length];
+ if(duaT.tf){v.appendChild(sectionTitle('تأمّل اليوم'));
+  const tc=sakCard(()=>go(()=>vDetail(duaT.id)));
+  tc.appendChild(el('div','tafsirtext',esc(duaT.tf)));
+  tc.appendChild(el('div','tafsirref','التفسير الميسر • '+esc(duaT.r||'')));v.appendChild(tc)}
  v.appendChild(sectionTitle('اختصارات'));
  const sc=el('div','shortcuts');
  [['المسبحة',()=>showTab('tasbeeh')],['المفضلة',()=>{libFilter='favs';showTab('library')}],
@@ -296,7 +297,12 @@ function vHome(){const v=el('div','view');
    const b=sakCard(fn);b.textContent=label;sc.appendChild(b)});
  v.appendChild(sc);
  v.appendChild(sectionTitle('ماذا يشغل قلبك؟'));
- THEMES.slice(0,4).forEach(t=>v.appendChild(themeCard(t)));
+ const chipIds=['hamm','karb','dayn','sabr','maghfira','rizq','dhuriya','najat'];
+ const chips=el('div','themechips');
+ THEMES.filter(t=>chipIds.includes(t.id)).forEach(t=>{
+  const cell=el('div','cell');const p=el('button','pill',esc(t.title));
+  p.onclick=()=>go(()=>vTheme(t.id));cell.appendChild(p);chips.appendChild(cell)});
+ v.appendChild(chips);
  const all=el('div','allthemes');
  const ab=el('button','textbtn','كل المواضيع');ab.onclick=()=>showTab('comfort');
  all.appendChild(ab);v.appendChild(all);
