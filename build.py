@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build sakeenah-web/index.html — single self-contained file.
 Content JSONs are embedded verbatim from assets/ (extracted from the original APK).
-Fonts (Amiri regular/bold + Amiri Quran, woff2) and logo are base64-embedded.
+Fonts (Noto Naskh Arabic + Noto Sans Arabic subsets + Amiri Quran, woff2) and logo are base64-embedded.
 Rebuild: python3 build.py
 """
 import base64, json, pathlib
@@ -25,8 +25,10 @@ assert '__CONTENT__' not in js and '__QURAN__' not in js
 
 css = (src / 'app.css').read_text(encoding='utf-8')
 fonts = f"""
-@font-face{{font-family:'Amiri';src:url(data:font/woff2;base64,{b64(assets/'amiri_regular.woff2')}) format('woff2');font-weight:normal;font-display:swap}}
-@font-face{{font-family:'Amiri';src:url(data:font/woff2;base64,{b64(assets/'amiri_bold.woff2')}) format('woff2');font-weight:bold;font-display:swap}}
+@font-face{{font-family:'Noto Naskh Arabic';src:url(data:font/woff2;base64,{b64(assets/'noto_naskh_regular.woff2')}) format('woff2');font-weight:400;font-display:swap}}
+@font-face{{font-family:'Noto Naskh Arabic';src:url(data:font/woff2;base64,{b64(assets/'noto_naskh_bold.woff2')}) format('woff2');font-weight:700;font-display:swap}}
+@font-face{{font-family:'Noto Sans Arabic';src:url(data:font/woff2;base64,{b64(assets/'noto_sans_regular.woff2')}) format('woff2');font-weight:400;font-display:swap}}
+@font-face{{font-family:'Noto Sans Arabic';src:url(data:font/woff2;base64,{b64(assets/'noto_sans_bold.woff2')}) format('woff2');font-weight:700;font-display:swap}}
 @font-face{{font-family:'Amiri Quran';src:url(data:font/woff2;base64,{b64(assets/'amiri_quran.woff2')}) format('woff2');font-display:swap}}
 """
 icon = 'data:image/jpeg;base64,' + b64(assets / 'icon_small.jpg')
@@ -37,18 +39,18 @@ html = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سَكِينَة — رفيق قلبك في كل حين</title>
 <meta name="description" content="أذكار الصباح والمساء والنوم وبعد الصلاة من حصن المسلم، أدعية من القرآن، المصحف كاملاً ومسبحة — يعمل دون إنترنت، بلا حسابات ولا تتبّع ولا إعلانات.">
-<meta name="theme-color" content="#0B1624">
+<meta name="theme-color" content="#10272C">
 <link rel="icon" href="{icon}">
 <style>{fonts}{css}</style>
 </head>
 <body>
 <main id="app"></main>
 <nav id="bottomnav"><div class="inner">
-<button data-tab="home"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>الرئيسية</button>
-<button data-tab="azkar"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></span>الأذكار</button>
-<button data-tab="comfort"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>طمأنينة</button>
-<button data-tab="tasbeeh"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg></span>المسبحة</button>
-<button data-tab="library"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>مكتبتي</button>
+<button data-tab="home"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span>الرئيسية</button>
+<button data-tab="azkar"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle class="fill" cx="4.5" cy="6" r="1.3"/><circle class="fill" cx="4.5" cy="12" r="1.3"/><circle class="fill" cx="4.5" cy="18" r="1.3"/></svg></span>الأذكار</button>
+<button data-tab="comfort"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3 3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.5 0 4.7 1.9 4.7 4.8 0 3.9-3.5 7.2-8.5 11.2z"/></svg></span>طمأنينة</button>
+<button data-tab="tasbeeh"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10.5" r="7" stroke-width="3" stroke-dasharray="0.1 4.35"/><path d="M12 17.5v2.2"/><circle class="fill" cx="12" cy="21.3" r="1.4"/></svg></span>المسبحة</button>
+<button data-tab="library"><span class="ind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>مكتبتي</button>
 </div></nav>
 <div id="toast"></div>
 <script>{js}</script>
